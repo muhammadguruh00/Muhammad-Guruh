@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="css/style.css?v=1.2.1">
+    <script src="js/main.js?v=1.2.1"></script>
+    <title>PWA Icon Generator - Muhammad Guruh Portfolio</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0077b6; margin-bottom: 20px; text-align: center; }
+        .upload-section { text-align: center; margin: 30px 0; padding: 40px; border: 2px dashed #0077b6; border-radius: 10px; background: #f8fdff; }
+        .btn { background: #0077b6; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; margin: 10px; }
+        .btn:hover { background: #005a8c; }
+        .preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; margin: 30px 0; }
+        .icon-preview { text-align: center; padding: 15px; border: 1px solid #ddd; border-radius: 8px; }
+        .icon-preview img { border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .download-all { text-align: center; margin: 20px 0; }
+        .instructions { background: #fff3cd; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #ffc107; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛠 PWA Icon Generator - Muhammad Guruh Portfolio</h1>
+        
+        <div class="instructions">
+            <h3>📋 Instruksi:</h3>
+            <p>1. Gunakan gambar square (1:1 ratio) minimal 512x512 pixel</p>
+            <p>2. Format PNG dengan background transparan</p>
+            <p>3. Download semua icon dan simpan di folder <code>assets/icons/</code></p>
+        </div>
+
+        <div class="upload-section">
+            <h2>📁 Upload Gambar Source</h2>
+            <input type="file" id="imageInput" accept="image/*" style="display: none;">
+            <button class="btn" onclick="document.getElementById('imageInput').click()">Pilih Gambar</button>
+            <button class="btn" onclick="generateIcons()" id="generateBtn" disabled>Generate Icons</button>
+        </div>
+
+        <div id="preview" class="preview-grid"></div>
+        
+        <div class="download-all" id="downloadAll" style="display: none;">
+            <button class="btn" onclick="downloadAllIcons()">📦 Download Semua Icons (ZIP)</button>
+        </div>
+    </div>
+
+    <script>
+        let generatedIcons = [];
+        const sizes = [72, 96, 128, 144, 152, 167, 180, 192, 310, 384, 512];
+        const shortcutSizes = [96];
+
+        document.getElementById('imageInput').addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                document.getElementById('generateBtn').disabled = false;
+            }
+        });
+
+        function generateIcons() {
+            const file = document.getElementById('imageInput').files[0];
+            if (!file) return alert('Pilih gambar terlebih dahulu');
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                generatedIcons = [];
+                const preview = document.getElementById('preview');
+                preview.innerHTML = '';
+                
+                // Generate main icons
+                sizes.forEach(size => {
+                    generateIcon(e.target.result, size, `icon-${size}.png`, preview);
+                });
+                
+                // Generate shortcut icons
+                generateShortcutIcons(e.target.result, preview);
+                
+                document.getElementById('downloadAll').style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function generateIcon(src, size, filename, preview) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            
+            const img = new Image();
+            img.onload = function() {
+                // Create circular icon
+                ctx.beginPath();
+                ctx.arc(size/2, size/2, size/2, 0, Math.PI * 2);
+                ctx.closePath();
+                ctx.clip();
+                
+                // Draw image
+                ctx.drawImage(img, 0, 0, size, size);
+                
+                // Add to preview
+                const iconData = {
+                    filename: filename,
+                    dataUrl: canvas.toDataURL('image/png'),
+                    size: size
+                };
+                generatedIcons.push(iconData);
+                
+                const div = document.createElement('div');
+                div.className = 'icon-preview';
+                div.innerHTML = `
+                    <strong>${size}x${size}</strong><br>
+                    <img src="${canvas.toDataURL()}" style="width: 80px; height: 80px; margin: 10px 0;"><br>
+                    <small>${filename}</small><br>
+                    <a href="${canvas.toDataURL()}" download="${filename}" class="btn" style="padding: 5px 10px; font-size: 12px; margin-top: 5px;">Download</a>
+                `;
+                preview.appendChild(div);
+            };
+            img.src = src;
+        }
+
+        function generateShortcutIcons(src, preview) {
+            const shortcutTypes = ['portfolio', 'contact', 'admin'];
+            
+            shortcutTypes.forEach(type => {
+                const canvas = document.createElement('canvas');
+                canvas.width = 96;
+                canvas.height = 96;
+                const ctx = canvas.getContext('2d');
+                
+                const img = new Image();
+                img.onload = function() {
+                    // Circular background
+                    ctx.beginPath();
+                    ctx.arc(48, 48, 48, 0, Math.PI * 2);
+                    ctx.closePath();
+                    ctx.clip();
+                    ctx.drawImage(img, 0, 0, 96, 96);
+                    
+                    const filename = `shortcut-${type}.png`;
+                    const iconData = {
+                        filename: filename,
+                        dataUrl: canvas.toDataURL('image/png'),
+                        size: 96
+                    };
+                    generatedIcons.push(iconData);
+                    
+                    const div = document.createElement('div');
+                    div.className = 'icon-preview';
+                    div.innerHTML = `
+                        <strong>Shortcut: ${type}</strong><br>
+                        <img src="${canvas.toDataURL()}" style="width: 80px; height: 80px; margin: 10px 0;"><br>
+                        <small>${filename}</small><br>
+                        <a href="${canvas.toDataURL()}" download="${filename}" class="btn" style="padding: 5px 10px; font-size: 12px; margin-top: 5px;">Download</a>
+                    `;
+                    preview.appendChild(div);
+                };
+                img.src = src;
+            });
+        }
+
+        function downloadAllIcons() {
+            generatedIcons.forEach(icon => {
+                const link = document.createElement('a');
+                link.href = icon.dataUrl;
+                link.download = icon.filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            });
+            alert(`✅ ${generatedIcons.length} icons berhasil didownload!`);
+        }
+    </script>
+</body>
+</html>

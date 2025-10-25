@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel Portofolio Muhammad Guruh</title>
+
+    <link rel="stylesheet" href="css/style.css?v=1.2.1">
+    <script src="js/main.js?v=1.2.1"></script>
+    
+    <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
+    <meta name="theme-color" content="#0077b6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Guruh Portfolio">
+    <meta name="description" content="Portfolio profesional Muhammad Guruh - Desainer Grafis & UI/UX Designer">
+    <meta name="keywords" content="desainer grafis, UI/UX, portfolio, branding, ilustrasi, Muhammad Guruh">
+    <meta name="author" content="Muhammad Guruh">
+
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="assets/icons/icon-152.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="assets/icons/icon-152.png">
+    <link rel="apple-touch-icon" sizes="167x167" href="assets/icons/icon-167.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/icon-180.png">
+
+    <!-- Microsoft Tiles -->
+    <meta name="msapplication-TileColor" content="#0077b6">
+    <meta name="msapplication-TileImage" content="assets/icons/icon-144.png">
+    <meta name="msapplication-config" content="browserconfig.xml">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
+
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="preload" href="js/main.js" as="script">
+
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin-style.css">
+    <link rel="icon" href="assets/icons/favicon.ico" type="image/x-icon">
+</head>
+<body class="admin-body">
+    <div class="admin-wrapper">
+        <!-- ===== SIDEBAR NAVIGATION ===== -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="admin-sidebar-header">
+                <h2><i class="fas fa-cogs"></i> Admin Panel</h2>
+                <small style="color: rgba(255,255,255,0.7);">Muhammad Guruh Portfolio</small>
+            </div>
+            <ul class="admin-nav">
+                <li class="admin-nav-item">
+                    <a href="#dashboard" class="admin-nav-link active" data-tab="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="admin-nav-item">
+                    <a href="#projects" class="admin-nav-link" data-tab="projects">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>Kelola Proyek</span>
+                    </a>
+                </li>
+                <li class="admin-nav-item">
+                    <a href="#add-project" class="admin-nav-link" data-tab="add-project">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Tambah Proyek</span>
+                    </a>
+                </li>
+                <li class="admin-nav-item">
+                    <a href="#settings" class="admin-nav-link" data-tab="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Pengaturan</span>
+                    </a>
+                </li>
+                <li class="admin-nav-item">
+                    <a href="index.html" class="admin-nav-link">
+                        <i class="fas fa-external-link-alt"></i>
+                        <span>Kembali ke Website</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div style="padding: 1.5rem; margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1);">
+                <div class="user-avatar" style="background: #3498db;">MG</div>
+                <div style="margin-top: 0.5rem;">
+                    <div style="font-weight: bold; color: white;">Muhammad Guruh</div>
+                    <small style="color: rgba(255,255,255,0.7);">Administrator</small>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1>Panel Admin Portofolio</h1>
+                </div>
+                
+                <div class="admin-user">
+                    <div class="user-avatar" style="background: #3498db;">MG</div>
+                    <div>
+                        <div style="font-weight: bold;">Muhammad Guruh</div>
+                        <small style="color: #7f8c8d;">Administrator</small>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="admin-content">
+                
+                <!-- ===== DASHBOARD TAB ===== -->
+                <div id="dashboard" class="tab-content active">
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <h3 class="stat-number" id="total-projects">0</h3>
+                            <p class="stat-label">Total Proyek</p>
+                        </div>  
+                        <div class="stat-card success">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h3 class="stat-number" id="published-projects">0</h3>
+                            <p class="stat-label">Proyek Published</p>
+                        </div>
+                        <div class="stat-card warning">
+                            <div class="stat-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <h3 class="stat-number" id="total-views">1,254</h3>
+                            <p class="stat-label">Total Views</p>
+                        </div>
+                        <div class="stat-card danger">
+                            <div class="stat-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <h3 class="stat-number" id="total-testimonials">0</h3>
+                            <p class="stat-label">Testimoni</p>
+                        </div>
+                    </div>
+
+                    <!-- Analytics Section -->
+                    <div class="analytics-section">
+                        <div class="section-header">
+                            <h2>Analytics Overview</h2>
+                        </div>
+                        <div class="analytics-grid">
+                            <div class="analytics-card">
+                                <h4>Views Hari Ini</h4>
+                                <div class="analytics-number" id="today-views">0</div>
+                                <small>+12% dari kemarin</small>
+                            </div>
+                            <div class="analytics-card">
+                                <h4>Proyek Paling Populer</h4>
+                                <div class="analytics-number" id="popular-project">-</div>
+                                <small id="popular-project-views">0 views</small>
+                            </div>
+                            <div class="analytics-card">
+                                <h4>Rata-rata Views/Proyek</h4>
+                                <div class="analytics-number" id="avg-views">0</div>
+                                <small>Across all projects</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="section-header">
+                        <h2>Quick Actions</h2>
+                    </div>
+                    <div class="quick-actions-grid">
+                        <button class="btn btn-primary" onclick="switchTab('add-project')">
+                            <i class="fas fa-plus"></i>
+                            Tambah Proyek Baru
+                        </button>
+                        <button class="btn btn-info" onclick="openCloneModal()">
+                            <i class="fas fa-copy"></i>
+                            Clone Proyek
+                        </button>
+                        <button class="btn btn-success" onclick="exportData()">
+                            <i class="fas fa-download"></i>
+                            Export Data
+                        </button>
+                        <div class="file-input-wrapper">
+                            <label class="btn btn-warning" style="cursor: pointer; width: 100%;">
+                                <i class="fas fa-upload"></i>
+                                Import Data
+                            </label>
+                            <input type="file" id="import-file" accept=".json" onchange="importData(event)">
+                        </div>
+                        <button class="btn btn-danger" onclick="clearAllData()">
+                            <i class="fas fa-trash"></i>
+                            Hapus Semua Data
+                        </button>
+                    </div>
+
+                    <!-- Recent Projects -->
+                    <div class="projects-section">
+                        <div class="section-header">
+                            <h2>Proyek Terbaru</h2>
+                            <button class="btn btn-outline" onclick="switchTab('projects')">
+                                Lihat Semua
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                        <div class="projects-list" id="recent-projects">
+                            <div class="loading-state">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p class="loading-text">Memuat proyek...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== KELOLA PROYEK TAB ===== -->
+                <div id="projects" class="tab-content">
+                    <div class="projects-section">
+                        <div class="section-header">
+                            <h2>Kelola Semua Proyek</h2>
+                            <div style="display: flex; gap: 1rem; align-items: center;">
+                                <button class="btn btn-primary" onclick="switchTab('add-project')">
+                                    <i class="fas fa-plus"></i>
+                                    Tambah Proyek Baru
+                                </button>
+                                <button class="btn btn-outline" onclick="refreshProjects()">
+                                    <i class="fas fa-sync-alt"></i>
+                                    Refresh
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Projects Filter -->
+                        <div style="padding: 1rem 2rem; border-bottom: 1px solid var(--admin-border);">
+                            <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                                <select id="category-filter" class="form-control" style="width: auto;">
+                                    <option value="">Semua Kategori</option>
+                                    <option value="Branding">Branding</option>
+                                    <option value="UI/UX Design">UI/UX Design</option>
+                                    <option value="Ilustrasi Digital">Ilustrasi Digital</option>
+                                    <option value="Motion Graphics">Motion Graphics</option>
+                                    <option value="Web Design">Web Design</option>
+                                    <option value="Mobile App">Mobile App</option>
+                                </select>
+                                <input type="text" id="search-projects" class="form-control" placeholder="Cari proyek..." style="flex: 1; min-width: 200px;">
+                                <button class="btn btn-outline" onclick="clearFilters()">
+                                    <i class="fas fa-times"></i>
+                                    Reset Filter
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="projects-list" id="all-projects">
+                            <div class="loading-state">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p class="loading-text">Memuat proyek...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== TAMBAH PROYEK TAB ===== -->
+                <div id="add-project" class="tab-content">
+                    <div class="form-container">
+                        <div class="form-header">
+                            <h2><i class="fas fa-plus-circle"></i> Tambah Proyek Baru</h2>
+                            <p style="margin: 0.5rem 0 0 0; color: #7f8c8d;">Isi form di bawah untuk menambahkan proyek baru ke portofolio</p>
+                        </div>
+                        
+                        <form id="add-project-form">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="add-title">Judul Proyek *</label>
+                                    <input type="text" id="add-title" class="form-control" required placeholder="Contoh: Branding Restoran Modern">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="add-client">Nama Klien *</label>
+                                    <input type="text" id="add-client" class="form-control" required placeholder="Contoh: PT. Contoh Indonesia">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="add-category">Kategori *</label>
+                                    <select id="add-category" class="form-control" required>
+                                        <option value="">Pilih Kategori</option>
+                                        <option value="Branding">Branding</option>
+                                        <option value="UI/UX Design">UI/UX Design</option>
+                                        <option value="Ilustrasi Digital">Ilustrasi Digital</option>
+                                        <option value="Motion Graphics">Motion Graphics</option>
+                                        <option value="Web Design">Web Design</option>
+                                        <option value="Mobile App">Mobile App</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="add-year">Tahun *</label>
+                                    <input type="number" id="add-year" class="form-control" required min="2000" max="2030" value="2024">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="add-media-type">Tipe Media *</label>
+                                <select id="add-media-type" class="form-control" required>
+                                    <option value="image">Gambar</option>
+                                    <option value="video">Video</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group media-group-image">
+                                    <label for="add-image-url">URL Gambar Utama *</label>
+                                    <input type="url" id="add-image-url" class="form-control" placeholder="https://example.com/image.jpg">
+                                    <small style="color: #7f8c8d;">Gunakan URL gambar yang dapat diakses publik</small>
+                                </div>
+                                
+                                <div class="form-group media-group-video" style="display: none;">
+                                    <label for="add-video-url">URL Video *</label>
+                                    <input type="url" id="add-video-url" class="form-control" placeholder="https://example.com/video.mp4">
+                                    <small style="color: #7f8c8d;">Gunakan URL video yang dapat diakses publik</small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="add-video-poster">URL Thumbnail Video (Poster)</label>
+                                    <input type="url" id="add-video-poster" class="form-control" placeholder="https://example.com/poster.jpg">
+                                    <small style="color: #7f8c8d;">Hanya untuk tipe media video</small>
+                                </div>
+                            </div>
+
+                            <!-- Media Preview -->
+                            <div class="form-group">
+                                <label>Pratinjau Media</label>
+                                <div class="media-preview" id="media-preview">
+                                    <div class="media-preview-placeholder">
+                                        <i class="fas fa-image"></i>
+                                        <p>Pratinjau akan muncul di sini</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="add-description">Deskripsi Singkat *</label>
+                                <textarea id="add-description" class="form-control" rows="4" required placeholder="Jelaskan secara singkat tentang proyek ini..."></textarea>
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="add-role">Peran Anda</label>
+                                    <input type="text" id="add-role" class="form-control" placeholder="Contoh: UI/UX Designer, Graphic Designer">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="add-tools">Tools yang Digunakan</label>
+                                    <input type="text" id="add-tools" class="form-control" placeholder="Contoh: Figma, Adobe Photoshop, Illustrator (pisahkan dengan koma)">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="add-testimonial">Testimoni Klien (Opsional)</label>
+                                <textarea id="add-testimonial" class="form-control" rows="3" placeholder="Testimoni dari klien tentang proyek ini..."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="add-client-name">Nama Klien untuk Testimoni</label>
+                                <input type="text" id="add-client-name" class="form-control" placeholder="Contoh: John Doe, CEO Perusahaan">
+                            </div>
+
+                            <!-- Additional Project Details -->
+                            <div class="form-group">
+                                <label for="add-goals">Tujuan Proyek</label>
+                                <textarea id="add-goals" class="form-control" rows="3" placeholder="Apa tujuan utama dari proyek ini?"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="add-process">Proses & Solusi</label>
+                                <textarea id="add-process" class="form-control" rows="3" placeholder="Jelaskan proses dan solusi yang diterapkan..."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="add-challenges">Tantangan</label>
+                                <textarea id="add-challenges" class="form-control" rows="2" placeholder="Apa tantangan yang dihadapi?"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="add-learnings">Pembelajaran</label>
+                                <textarea id="add-learnings" class="form-control" rows="2" placeholder="Apa yang dipelajari dari proyek ini?"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="add-result-text">Hasil & Pencapaian</label>
+                                <textarea id="add-result-text" class="form-control" rows="3" placeholder="Jelaskan hasil dan pencapaian proyek..."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="add-result-image">URL Gambar Hasil</label>
+                                <input type="url" id="add-result-image" class="form-control" placeholder="https://example.com/result-image.jpg">
+                                <small style="color: #7f8c8d;">Gambar yang menunjukkan hasil akhir proyek</small>
+                            </div>
+                            
+                            <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 2rem;">
+                                <button type="button" class="btn btn-outline" onclick="switchTab('projects')">
+                                    <i class="fas fa-arrow-left"></i>
+                                    Kembali
+                                </button>
+                                <button type="reset" class="btn btn-warning">
+                                    <i class="fas fa-redo"></i>
+                                    Reset Form
+                                </button>
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-save"></i>
+                                    Simpan Proyek
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Di dalam form tambah/edit proyek, update field-field gambar: -->
+                <div class="form-group">
+                    <label for="add-image-url">URL Gambar Utama *</label>
+                    <div class="upload-btn-container">
+                        <input type="url" id="add-image-url" class="form-control" placeholder="https://example.com/image.jpg">
+                        <button type="button" class="upload-btn" onclick="openUploadModal()">
+                            <i class="fas fa-cloud-upload-alt"></i> Upload
+                        </button>
+                    </div>
+                    <small style="color: #7f8c8d;">Gunakan URL gambar atau upload gambar baru</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="add-video-poster">URL Thumbnail Video (Poster)</label>
+                    <div class="upload-btn-container">
+                        <input type="url" id="add-video-poster" class="form-control" placeholder="https://example.com/poster.jpg">
+                        <button type="button" class="upload-btn" onclick="openUploadModal()">
+                            <i class="fas fa-cloud-upload-alt"></i> Upload
+                        </button>
+                    </div>
+                    <small style="color: #7f8c8d;">Hanya untuk tipe media video</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="add-result-image">URL Gambar Hasil</label>
+                    <div class="upload-btn-container">
+                        <input type="url" id="add-result-image" class="form-control" placeholder="https://example.com/result-image.jpg">
+                        <button type="button" class="upload-btn" onclick="openUploadModal()">
+                            <i class="fas fa-cloud-upload-alt"></i> Upload
+                        </button>
+                    </div>
+                    <small style="color: #7f8c8d;">Gambar yang menunjukkan hasil akhir proyek</small>
+                </div>
+
+                <!-- ===== PENGATURAN TAB ===== -->
+                <div id="settings" class="tab-content">
+                    <div class="form-container">
+                        <div class="form-header">
+                            <h2><i class="fas fa-cog"></i> Pengaturan</h2>
+                            <p style="margin: 0.5rem 0 0 0; color: #7f8c8d;">Kelola pengaturan website portofolio Anda</p>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="site-title">Nama Website</label>
+                                <input type="text" id="site-title" class="form-control" value="Muhammad Guruh - Portfolio">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="admin-email">Email Admin</label>
+                                <input type="email" id="admin-email" class="form-control" value="muhammadguruh00@gmail.com">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="site-description">Deskripsi Website</label>
+                            <textarea id="site-description" class="form-control" rows="3">Portofolio profesional Muhammad Guruh - Desainer Grafis & UI/UX Designer</textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Backup & Restore</label>
+                            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                <button class="btn btn-success" onclick="exportData()">
+                                    <i class="fas fa-download"></i>
+                                    Backup Data
+                                </button>
+                                <div class="file-input-wrapper">
+                                    <label class="btn btn-warning" style="cursor: pointer;">
+                                        <i class="fas fa-upload"></i>
+                                        Restore Data
+                                    </label>
+                                    <input type="file" id="restore-file" accept=".json" onchange="importData(event)">
+                                </div>
+                            </div>
+                            <small style="color: #7f8c8d; display: block; margin-top: 0.5rem;">Backup data proyek ke file JSON atau restore dari backup</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Data Management</label>
+                            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                <button class="btn btn-info" onclick="loadSampleData()">
+                                    <i class="fas fa-database"></i>
+                                    Load Sample Data
+                                </button>
+                                <button class="btn btn-danger" onclick="clearAllData()">
+                                    <i class="fas fa-trash"></i>
+                                    Hapus Semua Data
+                                </button>
+                            </div>
+                            <small style="color: #7f8c8d; display: block; margin-top: 0.5rem;">Kelola data proyek Anda</small>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem;">
+                            <button class="btn btn-outline" onclick="resetSettings()">
+                                <i class="fas fa-redo"></i>
+                                Reset
+                            </button>
+                            <button class="btn btn-success" onclick="saveSettings()">
+                                <i class="fas fa-save"></i>
+                                Simpan Pengaturan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+<!-- Di bagian Quick Actions atau Settings -->
+<div class="sync-section">
+    <h3><i class="fas fa-cloud-upload-alt"></i> GitHub Sync</h3>
+    
+    <div class="sync-actions">
+        <button class="btn btn-info" onclick="exportToGitHub()">
+            <i class="fas fa-file-export"></i>
+            Export to projects.json
+        </button>
+        
+        <button class="btn btn-success" onclick="manualSyncToGitHub()">
+            <i class="fas fa-download"></i>
+            Download Backup
+        </button>
+        
+        <button class="btn btn-warning" onclick="importFromFile()">
+            <i class="fas fa-file-import"></i>
+            Import from File
+        </button>
+    </div>
+    
+    <div class="sync-status">
+        <small>Last export: <span id="last-export-time">Never</span></small>
+        <small>Total projects: <span id="project-count">0</span></small>
+    </div>
+</div>
+
+<div class="version-info" id="version-info">
+</div>
+
+    <!-- ===== MODALS ===== -->
+
+    <!-- Drag & Drop Upload Modal -->
+<div id="drag-drop-modal" class="modal">
+    <div class="modal-content" style="max-width: 700px;">
+        <div class="modal-header">
+            <h2><i class="fas fa-cloud-upload-alt"></i> Upload Gambar</h2>
+            <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <!-- Tab Navigation -->
+            <div class="upload-tabs">
+                <button class="tab-btn active" data-tab="upload">Upload Baru</button>
+                <button class="tab-btn" data-tab="gallery">Galeri Saya</button>
+            </div>
+            
+            <!-- Upload Tab -->
+            <div id="upload-tab" class="tab-content active">
+                <div class="drag-drop-zone" id="dragDropZone">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Drop files here or click to browse</h3>
+                    <p>Supports: JPG, PNG, GIF - Max 5MB per file</p>
+                    <input type="file" id="file-input" multiple accept="image/*" style="display: none;">
+                    <button class="browse-btn" onclick="document.getElementById('file-input').click()">
+                        <i class="fas fa-folder-open"></i> Browse Files
+                    </button>
+                </div>
+                
+                <div class="upload-progress" id="uploadProgress" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">0%</div>
+                </div>
+                
+                <div class="upload-preview" id="uploadPreview" style="display: none;">
+                    <h4>Preview Upload:</h4>
+                    <div class="preview-grid" id="previewGrid"></div>
+                </div>
+            </div>
+            
+            <!-- Gallery Tab -->
+            <div id="gallery-tab" class="tab-content">
+                <div class="gallery-grid" id="galleryGrid">
+                    <div class="loading-gallery">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading gallery...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="upload-actions">
+                <button class="btn btn-success" id="insert-image-btn" style="display: none;" 
+                        onclick="insertSelectedImage()">
+                    <i class="fas fa-check"></i> Gunakan Gambar Terpilih
+                </button>
+                <button class="btn btn-outline" onclick="clearUploads()">
+                    <i class="fas fa-times"></i> Clear Selection
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+    
+    <!-- Edit Project Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-edit"></i> Edit Proyek</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-project-form">
+                    <!-- Form akan diisi oleh JavaScript -->
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-exclamation-triangle"></i> Konfirmasi Hapus</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Apakah Anda yakin ingin menghapus proyek ini?</p>
+                <p><strong id="delete-project-title">[Nama Proyek]</strong></p>
+                <p style="color: #e74c3c;"><i class="fas fa-exclamation-circle"></i> Tindakan ini tidak dapat dibatalkan!</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeModal('delete-modal')">Batal</button>
+                <button type="button" class="btn btn-danger" id="confirm-delete">Ya, Hapus Proyek</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clear All Data Modal -->
+    <div id="clear-all-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-radiation"></i> Hapus Semua Data</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="color: #e74c3c; font-size: 1.2rem; text-align: center;">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 3rem; margin-bottom: 1rem;"></i><br>
+                    PERINGATAN!
+                </p>
+                <p>Anda akan menghapus <strong>SEMUA DATA</strong> termasuk:</p>
+                <ul style="color: #e74c3c; margin: 1rem 0;">
+                    <li>Semua proyek portofolio</li>
+                    <li>Semua testimoni klien</li>
+                    <li>Semua data media</li>
+                </ul>
+                <p>Tindakan ini <strong>TIDAK DAPAT DIBATALKAN</strong>!</p>
+                <div class="form-group" style="margin-top: 1.5rem;">
+                    <label for="confirm-delete-text">Ketik "HAPUS SEMUA" untuk konfirmasi:</label>
+                    <input type="text" id="confirm-delete-text" class="form-control" placeholder="HAPUS SEMUA">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeModal('clear-all-modal')">Batal</button>
+                <button type="button" class="btn btn-danger" id="confirm-clear-all" disabled>
+                    <i class="fas fa-trash"></i>
+                    Hapus Semua Data
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clone Project Modal -->
+    <div id="clone-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-copy"></i> Clone Proyek</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="clone-project-select">Pilih Proyek yang Akan Di-clone:</label>
+                    <select id="clone-project-select" class="form-control">
+                        <option value="">-- Pilih Proyek --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="clone-project-title">Judul Proyek Baru *</label>
+                    <input type="text" id="clone-project-title" class="form-control" 
+                           placeholder="Contoh: Branding Restoran Modern - Copy" required>
+                </div>
+                <div class="form-group">
+                    <label for="clone-client-name">Nama Klien Baru</label>
+                    <input type="text" id="clone-client-name" class="form-control" 
+                           placeholder="Contoh: PT. Contoh Baru Indonesia">
+                </div>
+                <div class="clone-preview" id="clone-preview" style="display: none;">
+                    <h4>Pratinjau Clone:</h4>
+                    <div class="preview-content" id="preview-content"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeModal('clone-modal')">Batal</button>
+                <button type="button" class="btn btn-info" id="confirm-clone" onclick="confirmClone()">
+                    <i class="fas fa-copy"></i>
+                    Clone Proyek
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== NOTIFICATION ===== -->
+    <div id="notification" class="notification">
+        <!-- Notification content will be added by JavaScript -->
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/admin.js"></script>
+
+    <script>
+        // Fungsi bantu tambahan untuk admin.html
+        function clearFilters() {
+            document.getElementById('category-filter').value = '';
+            document.getElementById('search-projects').value = '';
+            // Refresh projects list
+            if (typeof renderAllProjects === 'function') {
+                renderAllProjects();
+            }
+        }
+
+        function refreshProjects() {
+            if (typeof renderProjects === 'function') {
+                renderProjects();
+                showNotification('Data proyek berhasil di-refresh!', 'success');
+            }
+        }
+
+        function loadSampleData() {
+            if (confirm('Apakah Anda yakin ingin memuat data sampel? Data yang ada akan ditimpa.')) {
+                // Clear existing data
+                localStorage.removeItem('portfolioProjects');
+                
+                // Reload page to trigger default data loading
+                location.reload();
+            }
+        }
+
+        // Fungsi upload gambar yang hilang
+function openUploadModal() {
+    const modal = document.getElementById('drag-drop-modal');
+    if (modal) {
+        modal.classList.add('show');
+        initializeDragDrop();
+    }
+}
+
+function initializeDragDrop() {
+    const dropZone = document.getElementById('dragDropZone');
+    const fileInput = document.getElementById('file-input');
+    
+    if (dropZone && fileInput) {
+        // Drag and drop functionality
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, preventDefaults, false);
+        });
+        
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, highlight, false);
+        });
+        
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, unhighlight, false);
+        });
+        
+        function highlight() {
+            dropZone.classList.add('highlight');
+        }
+        
+        function unhighlight() {
+            dropZone.classList.remove('highlight');
+        }
+        
+        dropZone.addEventListener('drop', handleDrop, false);
+        fileInput.addEventListener('change', handleFiles, false);
+        
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles({ target: { files } });
+        }
+        
+        function handleFiles(e) {
+            const files = e.target.files;
+            // Process files here
+            console.log('Files selected:', files);
+        }
+    }
+}
+
+        // Mobile menu functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const adminSidebar = document.getElementById('adminSidebar');
+            
+            if (mobileMenuToggle && adminSidebar) {
+                mobileMenuToggle.addEventListener('click', () => {
+                    adminSidebar.classList.toggle('mobile-open');
+                });
+            }
+
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('.admin-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (link.getAttribute('href') === 'index.html') {
+                        // Allow normal navigation for external links
+                        return true;
+                    }
+                    adminSidebar.classList.remove('mobile-open');
+                    
+                    // Prevent default for internal tab links
+                    if (link.getAttribute('href').startsWith('#')) {
+                        event.preventDefault();
+                    }
+                });
+            });
+
+            // Initialize media type toggle
+            const mediaTypeSelect = document.getElementById('add-media-type');
+            if (mediaTypeSelect) {
+                mediaTypeSelect.addEventListener('change', function() {
+                    const isImage = this.value === 'image';
+                    const imageGroup = document.querySelector('.media-group-image');
+                    const videoGroup = document.querySelector('.media-group-video');
+                    
+                    if (imageGroup) imageGroup.style.display = isImage ? 'block' : 'none';
+                    if (videoGroup) videoGroup.style.display = isImage ? 'none' : 'block';
+                    
+                    const imageUrl = document.getElementById('add-image-url');
+                    const videoUrl = document.getElementById('add-video-url');
+                    if (imageUrl) imageUrl.required = isImage;
+                    if (videoUrl) videoUrl.required = !isImage;
+                });
+            }
+
+            // Initialize media preview
+            function updateMediaPreview() {
+                const mediaType = document.getElementById('add-media-type').value;
+                const mediaUrl = mediaType === 'image' 
+                    ? document.getElementById('add-image-url').value 
+                    : document.getElementById('add-video-url').value;
+                
+                const preview = document.getElementById('media-preview');
+                
+                if (mediaUrl) {
+                    if (mediaType === 'image') {
+                        preview.innerHTML = `
+                            <img src="${mediaUrl}" alt="Preview" 
+                                 onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\"media-preview-placeholder\"><i class=\"fas fa-exclamation-triangle\"></i><p>Gagal memuat gambar</p></div>';"
+                                 style="max-width: 100%; max-height: 200px; border-radius: 5px;">
+                        `;
+                    } else {
+                        preview.innerHTML = `
+                            <video controls style="max-width: 100%; max-height: 200px; border-radius: 5px;"
+                                   onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\"media-preview-placeholder\"><i class=\"fas fa-exclamation-triangle\"></i><p>Gagal memuat video</p></div>';">
+                                <source src="${mediaUrl}" type="video/mp4">
+                                Browser Anda tidak mendukung tag video.
+                            </video>
+                        `;
+                    }
+                } else {
+                    preview.innerHTML = `
+                        <div class="media-preview-placeholder">
+                            <i class="fas fa-image"></i>
+                            <p>Pratinjau akan muncul di sini</p>
+                        </div>
+                    `;
+                }
+            }
+
+            // Backup otomatis ke GitHub
+            function autoBackupToGitHub() {
+                const projects = JSON.parse(localStorage.getItem('portfolioProjects') || '[]');
+                const backupData = {
+                    timestamp: new Date().toISOString(),
+                    version: '1.0',
+                    projects: projects
+                };
+                
+                // Simpan ke localStorage sebagai backup
+                localStorage.setItem('portfolioBackup', JSON.stringify(backupData));
+                showNotification('Backup otomatis berhasil dibuat!', 'success');
+            }
+
+            // Validasi form yang lebih robust
+            function validateProjectForm(formData) {
+                const errors = [];
+                
+                if (!formData.title.trim()) errors.push('Judul proyek wajib diisi');
+                if (!formData.client.trim()) errors.push('Nama klien wajib diisi');
+                if (!formData.category) errors.push('Kategori wajib dipilih');
+                if (!formData.mediaUrl.trim()) errors.push('URL media wajib diisi');
+                
+                // Validasi URL
+                try {
+                    new URL(formData.mediaUrl);
+                } catch {
+                    errors.push('URL media tidak valid');
+                }
+                
+                return errors;
+            }
+
+            // Event listeners untuk preview media
+            const imageUrlInput = document.getElementById('add-image-url');
+            const videoUrlInput = document.getElementById('add-video-url');
+            
+            if (imageUrlInput) {
+                imageUrlInput.addEventListener('input', updateMediaPreview);
+            }
+            if (videoUrlInput) {
+                videoUrlInput.addEventListener('input', updateMediaPreview);
+            }
+        });
+
+        // Global functions
+        window.switchTab = function(tabName) {
+            const tabButtons = document.querySelectorAll('.admin-nav-link');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            const activeTabButton = document.querySelector(`[data-tab="${tabName}"]`);
+            if (activeTabButton) activeTabButton.classList.add('active');
+            
+            const activeContent = document.getElementById(tabName);
+            if (activeContent) activeContent.classList.add('active');
+            
+            // Scroll ke atas ketika ganti tab
+            window.scrollTo(0, 0);
+        };
+
+        window.closeModal = function(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('show');
+            }
+        };
+
+        window.showNotification = function(message, type = 'success', duration = 5000) {
+            // Create notification element if it doesn't exist
+            let notification = document.getElementById('notification');
+            if (!notification) {
+                notification = document.createElement('div');
+                notification.id = 'notification';
+                document.body.appendChild(notification);
+            }
+            
+            const icons = {
+                success: 'check-circle',
+                error: 'exclamation-triangle',
+                warning: 'exclamation-circle',
+                info: 'info-circle'
+            };
+            
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <div class="notification-icon">
+                    <i class="fas fa-${icons[type] || 'info-circle'}"></i>
+                </div>
+                <div class="notification-message">${message}</div>
+                <button class="notification-close" onclick="this.parentElement.classList.remove('show')">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            notification.classList.add('show');
+            
+            // Auto hide setelah duration
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, duration);
+        };
+    </script>
+</body>
+</html>

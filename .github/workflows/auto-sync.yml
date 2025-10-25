@@ -1,0 +1,71 @@
+name: Auto Sync Portfolio Data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * *'  # Setiap jam 6 pagi UTC
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'data/projects.json'
+      - 'assets/images/**'
+
+jobs:
+  validate-and-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 🛠 Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: 🔍 Validate JSON Structure
+        run: |
+          if [ -f "data/projects.json" ]; then
+            echo "Validating projects.json..."
+            jq empty data/projects.json
+            echo "✅ projects.json is valid JSON"
+            
+            PROJECT_COUNT=$(jq '.projects | length' data/projects.json)
+            echo "📊 Projects count: $PROJECT_COUNT"
+          else
+            echo "⚠️ projects.json not found"
+          fi
+
+      - name: 📊 Check Data Changes
+        id: changes
+        run: |
+          git add -A
+          if git diff --staged --quiet; then
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+            echo "🔄 No changes detected"
+          else
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+            echo "📝 Changes detected, preparing commit..."
+          fi
+
+      - name: 💾 Commit Portfolio Updates
+        if: steps.changes.outputs.has_changes == 'true'
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          
+          git add -A
+          git commit -m "🤖 Auto-sync: Portfolio data update [$(date +'%Y-%m-%d %H:%M UTC')]" || exit 0
+          git push
+          echo "✅ Changes committed successfully"
+
+      - name: 🎉 Sync Complete
+        run: |
+          echo "🔄 Auto-sync process completed"
+          echo "📅 Last sync: $(date)"
+
+      - name: 🏷️ Update Version Info
+        run: |
+          if [ -f "version.json" ]; then
+            echo "Updating version timestamp..."
+            npm install -g json
+            json -I -f version.json -e "this.lastUpdated='$(date -u +"%Y-%m-%dT%H:%M:%S.000Z")'"
+            echo "✅ Version updated to $(date)"
+          fi    

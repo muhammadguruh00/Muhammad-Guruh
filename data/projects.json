@@ -1,0 +1,109 @@
+{
+  "version": "1.2.1",
+  "lastUpdated": "2024-01-15T00:00:00.000Z",
+  "totalProjects": 2,
+  "projects": [
+    {
+      "id": "project-1",
+      "title": "Branding Restoran Modern",
+      "client": "PT. Kuliner Indonesia",
+      "year": "2024",
+      "category": "Branding",
+      "mediaType": "image",
+      "mediaUrl": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&h=600&fit=crop",
+      "posterUrl": "",
+      "description": "Desain branding lengkap untuk restoran modern dengan konsep minimalis dan elegan. Mencakup logo, color palette, typography, dan brand guidelines.",
+      "testimonial": "Hasilnya beyond expectation! Desainnya sangat profesional dan sesuai dengan konsep yang kami inginkan. Proses pengerjaan sangat smooth dan komunikatif.",
+      "testimonialClient": "Budi Santoso, Owner Restoran Modern",
+      "role": "Lead Brand Designer",
+      "tools": ["Adobe Illustrator", "Adobe Photoshop", "Figma", "Procreate"],
+      "goals": "Menciptakan identitas merek yang kuat dan memorable untuk restoran fine dining yang baru launching. Fokus pada kesan mewah namun tetap approachable.",
+      "aboutText": "Proyek komprehensif 360° branding mulai dari logo design, color palette, typography system, hingga stationery design dan brand guidelines booklet.",
+      "processText": "Proses dimulai dengan deep research tentang target market dan competitor analysis. Dilanjutkan dengan moodboard creation, conceptualization, iterative design process, dan finalization dengan 3 revision rounds.",
+      "challenges": "Menyeimbangkan antara kesan mewah dan approachable untuk target market yang luas. Juga membuat design yang timeless namun tetap trendy.",
+      "learnings": "Pentingnya memahami psikologi warna dalam industri hospitality. Juga bagaimana typography yang tepat bisa meningkatkan perceived value sebuah brand.",
+      "resultText": "Brand identity yang sukses meningkatkan brand recognition sebesar 60% dalam 3 bulan pertama. Juga meningkatkan customer engagement di social media sebesar 45%.",
+      "resultImage": "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&h=600&fit=crop",
+      "gallery": [
+        {
+          "image": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&h=600&fit=crop",
+          "thumbnail": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=300&h=200&fit=crop",
+          "caption": "Logo Design - Final Version"
+        },
+        {
+          "image": "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&h=600&fit=crop",
+          "thumbnail": "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=300&h=200&fit=crop",
+          "caption": "Brand Guidelines - Color Palette & Typography"
+        },
+        {
+          "image": "https://images.unsplash.com/photo-1587339278756-d3149867d0a8?w=800&h=600&fit=crop",
+          "thumbnail": "https://images.unsplash.com/photo-1587339278756-d3149867d0a8?w=300&h=200&fit=crop",
+          "caption": "Stationery Design - Business Card & Letterhead"
+        }
+      ],
+      "features": [
+        "Logo Design",
+        "Color Palette", 
+        "Typography System",
+        "Brand Guidelines",
+        "Stationery Design",
+        "Social Media Kit"
+      ],
+      "createdAt": "2024-01-10T08:00:00.000Z",
+      "lastUpdated": "2024-01-15T10:30:00.000Z",
+      "views": 124,
+      "status": "published"
+    },
+    {
+      "id": "project-2",
+      "title": "Mobile App E-Commerce",
+      "client": "Startup Tech Indonesia",
+      "year": "2024",
+      "category": "UI/UX Design",
+      "mediaType": "image",
+      "mediaUrl": "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=600&fit=crop",
+      "posterUrl": "",
+      "description": "UI/UX design untuk aplikasi e-commerce mobile dengan fokus pada user experience yang optimal dan conversion rate yang tinggi.",
+      "testimonial": "Tim sangat profesional dan memahami kebutuhan users. Conversion rate meningkat signifikan setelah redesign! Proses collaboration-nya sangat smooth.",
+      "testimonialClient": "Sarah Wijaya, Product Manager Startup Tech",
+      "role": "UI/UX Designer",
+      "tools": ["Figma", "Adobe XD", "Prototype", "User Testing", "Hotjar"],
+      "goals": "Meningkatkan user engagement dan conversion rate melalui desain yang intuitif. Fokus pada simplifying complex checkout process.",
+      "aboutText": "Redesign total aplikasi e-commerce dengan pendekatan user-centered design. Mencakup user research, wireframing, prototyping, dan usability testing.",
+      "processText": "Dimulai dengan comprehensive user research termasuk user interviews, competitor analysis, dan heuristic evaluation. Dilanjutkan dengan information architecture, wireframing, interactive prototyping, dan iterative usability testing dengan 5 test rounds.",
+      "challenges": "Menyederhanakan flow checkout yang sebelumnya terlalu kompleks dengan 7 steps menjadi hanya 3 steps tanpa mengurangi functionality.",
+      "learnings": "Micro-interactions kecil ternyata sangat berpengaruh pada user satisfaction dan trust. Juga pentingnya consistency dalam design system.",
+      "resultText": "Conversion rate meningkat 35% dan user retention naik 50% setelah redesign. Jumlah cart abandonment turun 40%.",
+      "resultImage": "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800&h=600&fit=crop",
+      "gallery": [
+        {
+          "image": "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=600&fit=crop",
+          "thumbnail": "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=300&h=200&fit=crop",
+          "caption": "Home Screen Design - Personalized Recommendations"
+        },
+        {
+          "image": "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800&h=600&fit=crop",
+          "thumbnail": "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=300&h=200&fit=crop",
+          "caption": "Checkout Flow - Simplified 3-Step Process"
+        },
+        {
+          "image": "https://images.unsplash.com/photo-1586339949926-8930c88a5c5e?w=800&h=600&fit=crop",
+          "thumbnail": "https://images.unsplash.com/photo-1586339949926-8930c88a5c5e?w=300&h=200&fit=crop",
+          "caption": "Product Detail Page - Enhanced Information Architecture"
+        }
+      ],
+      "features": [
+        "User Research",
+        "Wireframing",
+        "Prototyping", 
+        "Usability Testing",
+        "Design System",
+        "Interactive Mockups"
+      ],
+      "createdAt": "2024-01-12T09:15:00.000Z",
+      "lastUpdated": "2024-01-15T14:20:00.000Z",
+      "views": 89,
+      "status": "published"
+    }
+  ]
+}

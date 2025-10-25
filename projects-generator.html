@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <link rel="stylesheet" href="css/style.css?v=1.2.1">
+    <script src="js/main.js?v=1.2.1"></script>
+    
+    <title>Projects.json Generator - Muhammad Guruh</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0077b6; margin-bottom: 20px; text-align: center; }
+        .tabs { display: flex; margin-bottom: 20px; border-bottom: 2px solid #0077b6; }
+        .tab { padding: 12px 24px; cursor: pointer; border: none; background: none; font-size: 16px; }
+        .tab.active { background: #0077b6; color: white; border-radius: 5px 5px 0 0; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; color: #333; }
+        input, textarea, select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px; }
+        textarea { min-height: 80px; resize: vertical; }
+        .btn { background: #0077b6; color: white; padding: 12px 24px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; margin: 5px; }
+        .btn:hover { background: #005a8c; }
+        .preview { background: #f8f9fa; padding: 20px; border-radius: 5px; margin-top: 20px; max-height: 400px; overflow-y: auto; }
+        .gallery-item { background: #e9ecef; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .tools-input { display: flex; gap: 10px; }
+        .tools-input input { flex: 1; }
+        .tools-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+        .tool-tag { background: #0077b6; color: white; padding: 5px 10px; border-radius: 15px; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛠 Projects.json Generator - Muhammad Guruh Portfolio</h1>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('single')">Tambah Proyek</button>
+            <button class="tab" onclick="switchTab('batch')">Batch Editor</button>
+            <button class="tab" onclick="switchTab('export')">Export JSON</button>
+        </div>
+
+        <div id="single-tab" class="tab-content">
+            <form id="project-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="title">Judul Proyek *</label>
+                        <input type="text" id="title" required placeholder="Contoh: Branding Restoran Modern">
+                    </div>
+                    <div class="form-group">
+                        <label for="client">Nama Klien *</label>
+                        <input type="text" id="client" required placeholder="Contoh: PT. Contoh Indonesia">
+                    </div>
+                    <div class="form-group">
+                        <label for="year">Tahun *</label>
+                        <input type="number" id="year" required value="2024" min="2020" max="2030">
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Kategori *</label>
+                        <select id="category" required>
+                            <option value="">Pilih Kategori</option>
+                            <option value="Branding">Branding</option>
+                            <option value="UI/UX Design">UI/UX Design</option>
+                            <option value="Ilustrasi Digital">Ilustrasi Digital</option>
+                            <option value="Motion Graphics">Motion Graphics</option>
+                            <option value="Web Design">Web Design</option>
+                            <option value="Mobile App">Mobile App</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Deskripsi Singkat *</label>
+                    <textarea id="description" required placeholder="Jelaskan proyek secara singkat..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="mediaUrl">URL Gambar Utama *</label>
+                    <input type="url" id="mediaUrl" required placeholder="https://images.unsplash.com/...">
+                </div>
+
+                <div class="form-group">
+                    <label>Tools yang Digunakan</label>
+                    <div class="tools-input">
+                        <input type="text" id="tool-input" placeholder="Tambahkan tool (Figma, Photoshop, dll)">
+                        <button type="button" class="btn" onclick="addTool()">Tambah</button>
+                    </div>
+                    <div class="tools-list" id="tools-list"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="testimonial">Testimoni Klien</label>
+                    <textarea id="testimonial" placeholder="Testimoni dari klien..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="testimonialClient">Nama Klien (Testimoni)</label>
+                    <input type="text" id="testimonialClient" placeholder="Nama dan jabatan klien">
+                </div>
+
+                <div style="text-align: center; margin: 20px 0;">
+                    <button type="submit" class="btn">💾 Simpan Proyek</button>
+                    <button type="button" class="btn" onclick="previewJSON()">👁️ Preview JSON</button>
+                    <button type="button" class="btn" onclick="clearForm()">🔄 Reset Form</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="export-tab" class="tab-content" style="display: none;">
+            <h3>📦 Export Projects.json</h3>
+            <div class="preview" id="json-preview">
+                <pre id="json-output">// Data akan muncul di sini...</pre>
+            </div>
+            <div style="text-align: center; margin: 20px 0;">
+                <button class="btn" onclick="exportJSON()">📥 Download projects.json</button>
+                <button class="btn" onclick="loadFromLocalStorage()">🔄 Load dari LocalStorage</button>
+            </div>
+        </div>
+
+        <div id="batch-tab" class="tab-content" style="display: none;">
+            <h3>🔧 Batch Editor</h3>
+            <textarea id="batch-json" placeholder="Tempel JSON data di sini..." style="width: 100%; height: 300px; font-family: monospace;"></textarea>
+            <div style="text-align: center; margin: 20px 0;">
+                <button class="btn" onclick="validateJSON()">✅ Validasi JSON</button>
+                <button class="btn" onclick="importJSON()">📤 Import ke LocalStorage</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let projects = JSON.parse(localStorage.getItem('portfolioProjects') || '[]');
+        let currentTools = [];
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.style.display = 'none');
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            
+            document.getElementById(tabName + '-tab').style.display = 'block';
+            event.target.classList.add('active');
+        }
+
+        function addTool() {
+            const toolInput = document.getElementById('tool-input');
+            const tool = toolInput.value.trim();
+            
+            if (tool && !currentTools.includes(tool)) {
+                currentTools.push(tool);
+                updateToolsList();
+                toolInput.value = '';
+            }
+        }
+
+        function updateToolsList() {
+            const toolsList = document.getElementById('tools-list');
+            toolsList.innerHTML = currentTools.map(tool => 
+                `<span class="tool-tag">${tool} <span onclick="removeTool('${tool}')" style="cursor: pointer;">×</span></span>`
+            ).join('');
+        }
+
+        function removeTool(tool) {
+            currentTools = currentTools.filter(t => t !== tool);
+            updateToolsList();
+        }
+
+        document.getElementById('project-form').onsubmit = function(e) {
+            e.preventDefault();
+            
+            const project = {
+                id: 'project-' + Date.now(),
+                title: document.getElementById('title').value,
+                client: document.getElementById('client').value,
+                year: document.getElementById('year').value,
+                category: document.getElementById('category').value,
+                mediaType: 'image',
+                mediaUrl: document.getElementById('mediaUrl').value,
+                description: document.getElementById('description').value,
+                testimonial: document.getElementById('testimonial').value,
+                testimonialClient: document.getElementById('testimonialClient').value,
+                role: 'Lead Designer',
+                tools: [...currentTools],
+                createdAt: new Date().toISOString(),
+                lastUpdated: new Date().toISOString()
+            };
+
+            projects.push(project);
+            localStorage.setItem('portfolioProjects', JSON.stringify(projects));
+            
+            alert('✅ Proyek berhasil disimpan!');
+            clearForm();
+        };
+
+        function clearForm() {
+            document.getElementById('project-form').reset();
+            currentTools = [];
+            updateToolsList();
+        }
+
+        function previewJSON() {
+            const exportData = {
+                version: "1.2.1",
+                lastUpdated: new Date().toISOString(),
+                totalProjects: projects.length,
+                projects: projects
+            };
+            
+            document.getElementById('json-output').textContent = JSON.stringify(exportData, null, 2);
+            switchTab('export');
+        }
+
+        function exportJSON() {
+            const exportData = {
+                version: "1.2.1",
+                lastUpdated: new Date().toISOString(),
+                totalProjects: projects.length,
+                projects: projects
+            };
+            
+            const dataStr = JSON.stringify(exportData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(dataBlob);
+            link.download = 'projects.json';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function loadFromLocalStorage() {
+            projects = JSON.parse(localStorage.getItem('portfolioProjects') || '[]');
+            previewJSON();
+            alert(`✅ Loaded ${projects.length} projects from LocalStorage`);
+        }
+
+        function validateJSON() {
+            try {
+                const jsonData = JSON.parse(document.getElementById('batch-json').value);
+                if (jsonData.projects && Array.isArray(jsonData.projects)) {
+                    alert(`✅ JSON Valid! ${jsonData.projects.length} projects found.`);
+                    return true;
+                } else {
+                    alert('❌ Invalid format: Missing "projects" array');
+                    return false;
+                }
+            } catch (error) {
+                alert('❌ Invalid JSON: ' + error.message);
+                return false;
+            }
+        }
+
+        function importJSON() {
+            if (validateJSON()) {
+                const jsonData = JSON.parse(document.getElementById('batch-json').value);
+                projects = jsonData.projects;
+                localStorage.setItem('portfolioProjects', JSON.stringify(projects));
+                alert(`✅ Imported ${projects.length} projects successfully!`);
+            }
+        }
+
+        // Load existing data on start
+        loadFromLocalStorage();
+    </script>
+</body>
+</html>

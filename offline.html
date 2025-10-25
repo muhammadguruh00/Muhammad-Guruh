@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline - Portfolio Muhammad Guruh</title>
+    <link rel="stylesheet" href="css/style.css?v=1.2.1">
+    <script src="js/main.js?v=1.2.1"></script>
+    
+    <!-- ==================== PWA META TAGS ==================== -->
+    <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
+    <meta name="theme-color" content="#0077b6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Guruh Portfolio">
+    <meta name="description" content="Portfolio profesional Muhammad Guruh - Desainer Grafis & UI/UX Designer">
+    <meta name="keywords" content="desainer grafis, UI/UX, portfolio, branding, ilustrasi, Muhammad Guruh">
+    <meta name="author" content="Muhammad Guruh">
+
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="assets/icons/icon-152.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="assets/icons/icon-152.png">
+    <link rel="apple-touch-icon" sizes="167x167" href="assets/icons/icon-167.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/icon-180.png">
+
+    <!-- Microsoft Tiles -->
+    <meta name="msapplication-TileColor" content="#0077b6">
+    <meta name="msapplication-TileImage" content="assets/icons/icon-144.png">
+    <meta name="msapplication-config" content="browserconfig.xml">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
+
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="preload" href="js/main.js" as="script">
+
+    <!-- Sama seperti halaman utama -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Variables yang sama */
+        :root {
+            --primary-color: #0077b6;
+            --accent-color: #00b4d8;
+            --dark-color: #2d3436;
+            --light-color: #ffffff;
+            --background-color: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: var(--light-color);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            margin: 0;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 400px;
+            width: 100%;
+            color: var(--dark-color);
+        }
+
+        .icon {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        p {
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--light-color);
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+        }
+
+        .btn:hover {
+            background: #005885;
+            transform: translateY(-2px);
+        }
+
+        .auto-reload {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--background-color);
+            border-radius: 10px;
+            color: var(--dark-color);
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 1rem;
+            }
+            .container {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">
+            <i class="fas fa-wifi"></i>
+        </div>
+        
+        <h1>Anda Sedang Offline</h1>
+        
+        <p>
+            Koneksi internet terputus. Halaman akan otomatis dimuat ulang ketika koneksi kembali.
+        </p>
+
+        <div>
+            <button class="btn" onclick="checkConnection()">
+                <i class="fas fa-redo"></i> Coba Sekarang
+            </button>
+        </div>
+
+        <div class="auto-reload">
+            <i class="fas fa-sync-alt"></i>
+            <small>Auto-reload ketika online</small>
+        </div>
+    </div>
+
+    <script>
+        function checkConnection() {
+            const btn = document.querySelector('.btn');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memeriksa...';
+            btn.disabled = true;
+
+            fetch('./', { mode: 'no-cors' })
+                .then(() => {
+                    btn.innerHTML = '<i class="fas fa-check"></i> Terhubung!';
+                    setTimeout(() => window.location.reload(), 1000);
+                })
+                .catch(() => {
+                    alert('Masih offline. Periksa koneksi internet Anda.');
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                });
+        }
+
+        // Auto refresh ketika online kembali
+        window.addEventListener('online', () => {
+            const reloadMsg = document.createElement('div');
+            reloadMsg.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #27ae60;
+                color: white;
+                padding: 1rem;
+                border-radius: 5px;
+                z-index: 1000;
+            `;
+            reloadMsg.innerHTML = '<i class="fas fa-wifi"></i> Koneksi kembali! Memuat ulang...';
+            document.body.appendChild(reloadMsg);
+            
+            setTimeout(() => {
+                window.location.reload();
+            }, 2000);
+        });
+
+        // Tampilkan status koneksi
+        if (!navigator.onLine) {
+            console.log('User sedang offline');
+        }
+    </script>
+</body>
+</html>

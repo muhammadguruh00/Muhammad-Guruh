@@ -1,0 +1,128 @@
+{
+  "name": "Muhammad Guruh - Portfolio",
+  "short_name": "Guruh Portfolio",
+  "description": "Portfolio profesional Muhammad Guruh - Desainer Grafis & UI/UX Designer berbakat dengan pengalaman 5+ tahun di industri kreatif",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0077b6",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "id": "/",
+  "lang": "id-ID",
+  "dir": "ltr",
+  "categories": ["design", "portfolio", "art", "business"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/screenshots/mobile-screenshot.png",
+      "sizes": "375x667",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "assets/screenshots/desktop-screenshot.png", 
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Lihat Portofolio",
+      "short_name": "Portofolio",
+      "description": "Jelajahi karya terbaru saya",
+      "url": "/#portofolio",
+      "icons": [
+        {
+          "src": "assets/icons/shortcut-portfolio.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Hubungi Saya", 
+      "short_name": "Kontak",
+      "description": "Mulai proyek baru bersama saya",
+      "url": "/#kontak",
+      "icons": [
+        {
+          "src": "assets/icons/shortcut-contact.png",
+          "sizes": "96x96", 
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Admin Panel",
+      "short_name": "Admin",
+      "description": "Kelola konten portofolio",
+      "url": "/admin.html",
+      "icons": [
+        {
+          "src": "assets/icons/shortcut-admin.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "iarc_rating_id": "",
+  "features": [
+    "Cross Platform",
+    "fast",
+    "simple"
+  ]
+}
